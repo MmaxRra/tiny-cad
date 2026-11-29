@@ -15,6 +15,7 @@ class Panel {
 
 public:
 
+	Panel() = default;
 	Panel(float x, float y, float w, float h, const std::string& title);
 	~Panel() = default;
 
@@ -37,8 +38,8 @@ private:
 
 	std::string m_title;				// panel title
 
-	glm::vec2 m_pos;					// panels position (screen pos 0, 0 being top left)
-	glm::vec2 m_size;					// size of panel
+	glm::vec2 m_pos{ 0.0f };			// panels position (screen pos 0, 0 being top left)
+	glm::vec2 m_size{ 0.0f };			// size of panel
 
 	std::vector<Element> m_elements;
 	int m_hoveredElement = -1;			// index of element hovered within panel

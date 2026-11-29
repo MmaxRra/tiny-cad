@@ -18,6 +18,7 @@
 #include "../render/texture.h"
 #include "../render/font.h"
 #include "../ui/theme.h"
+#include "views.h"
 
 class Window;
 class App {

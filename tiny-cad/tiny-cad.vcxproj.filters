@@ -78,6 +78,9 @@
     <ClCompile Include="render\texture.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="app\views.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="app\app.h">
@@ -147,6 +150,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ui\theme.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\panelType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="app\views.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

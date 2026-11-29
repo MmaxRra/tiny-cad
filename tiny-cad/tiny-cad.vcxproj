@@ -153,6 +153,7 @@
     <ClCompile Include="..\deps\nfd\src\nfd_win.cpp" />
     <ClCompile Include="..\deps\vendor_impl.cpp" />
     <ClCompile Include="app\app.cpp" />
+    <ClCompile Include="app\views.cpp" />
     <ClCompile Include="cad\primitives.cpp" />
     <ClCompile Include="core\input.cpp" />
     <ClCompile Include="core\window.cpp" />
@@ -173,6 +174,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="app\app.h" />
+    <ClInclude Include="app\views.h" />
     <ClInclude Include="cad\meshData.h" />
     <ClInclude Include="cad\primitives.h" />
     <ClInclude Include="core\frameTimer.h" />
@@ -193,6 +195,7 @@
     <ClInclude Include="ui\element.h" />
     <ClInclude Include="ui\panel.h" />
     <ClInclude Include="ui\panelManager.h" />
+    <ClInclude Include="ui\panelType.h" />
     <ClInclude Include="ui\theme.h" />
     <ClInclude Include="ui\uiInput.h" />
   </ItemGroup>

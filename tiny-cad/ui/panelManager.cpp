@@ -2,17 +2,18 @@
 #include "panelManager.h"
 #include <algorithm>
 
-Panel& PanelManager::addPanel(float x, float y, float w, float h, const std::string& title) {
+void PanelManager::setPanel(PanelType type, Panel panel) {
 
-	return m_panels.emplace_back(x, y, w, h, title);
+	m_panels[(size_t)type].panel = std::move(panel);
+	m_drawOrder.push_back(type);
 }
 
 bool PanelManager::update(const UIInput& input) {
 
 	int hovered = -1;
-	for (int i = (int)m_panels.size() - 1; i >= 0; --i) {
+	for (int i = (int)m_drawOrder.size() - 1; i >= 0; --i) {
 		
-		if (m_panels[i].contains(input.mouse)) {
+		if (panel(m_drawOrder[i]).contains(input.mouse)) {
 			
 			hovered = i;
 			break;
@@ -23,42 +24,47 @@ bool PanelManager::update(const UIInput& input) {
 		
 		std::rotate(m_panels.begin() + hovered, m_panels.begin() + hovered + 1, m_panels.end());
 		
-		hovered = (int)m_panels.size() - 1;
-		m_interactiveIndex = hovered;
-
-		if (m_panels[hovered].headerContains(input.mouse, m_theme)) {
+		hovered = (int)m_drawOrder.size() - 1;
+		m_interactiveType = m_drawOrder[hovered];
+		
+		Panel& p = panel(m_interactiveType);
+		if (p.headerContains(input.mouse, m_theme)) {
 
 			m_isDragging = true;
-			m_dragOffset = m_panels[hovered].getPosition() - input.mouse;
+			m_dragOffset = p.getPosition() - input.mouse;
 		}
 	}
 
 	if (m_isDragging && input.held) {
-		m_panels[m_interactiveIndex].setPosition(input.mouse + m_dragOffset);
+		
+		panel(m_interactiveType).setPosition(input.mouse + m_dragOffset);
 	}
 
 	if (input.released) {
+
 		m_isDragging = false;
-		m_interactiveIndex = -1;
 	}
 
-	for (Panel& p : m_panels) p.clampTo(input.screenSize);
+	for (PanelType t : m_drawOrder) panel(t).clampTo(input.screenSize);
 
-	int clickedPanel = -1, clickedElement = -1;
-	for (int i = 0; i < (int)m_panels.size(); ++i) {
+	bool      clicked = false;
+	PanelType clickedType{};
+	int       clickedElement = -1;
+
+	for (int i = 0; i < (int)m_drawOrder.size(); ++i) {
 
 		bool mouseOver = (i == hovered) && !m_isDragging;
-		int e = m_panels[i].update(input, mouseOver, m_theme);
-		if (e != -1) { clickedPanel = i; clickedElement = e; }
+		int e = panel(m_drawOrder[i]).update(input, mouseOver, m_theme);
+		if (e != -1) { clicked = true; clickedType = m_drawOrder[i]; clickedElement = e; }
 	}
 
-	if (clickedPanel != -1) {
+	if (clicked) {
 
-		std::function<void()> onClick = m_panels[clickedPanel].getOnClick(clickedElement);
+		std::function<void()> onClick = panel(clickedType).getOnClick(clickedElement);
 		if (onClick) onClick();
 	}
 
 	return hovered != -1 || m_isDragging;
 }
 
-void PanelManager::draw(Batch2d& batch, const Font& font) const { for (const Panel& p : m_panels) { p.draw(batch, font, m_theme); } }
+void PanelManager::draw(Batch2d& batch, const Font& font) const { for (PanelType t : m_drawOrder) panel(t).draw(batch, font, m_theme); }
