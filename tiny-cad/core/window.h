@@ -4,6 +4,7 @@
 #include <GLFW/glfw3.h>
 #include <string>
 
+// root window configuration
 struct WindowConfig {
 	int width		  = 1280;
 	int height		  = 720;
@@ -21,12 +22,16 @@ struct FramebufferSize {
 };
 
 // One OS window with its own OpenGL core context.
-// Requires a live Platform (glfwInit) for its whole lifetime.
+// Requires a live Platform (glfw instance) for its whole lifetime.
 
 class Window {
 
 public:
 
+	// setting as const tells constructor not to modify the parameter (config)
+	// passing WindowConfig as a references lets us not copy the whole structure at construction
+	// default argument allows us to either pass a config or use the default intialised WindowConfig.
+	// explicit makes sure a window isn't created in the background its only constructed directly it.
 	explicit Window(const WindowConfig& config = {});
 	~Window();
 

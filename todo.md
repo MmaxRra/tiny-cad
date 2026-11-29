@@ -3,7 +3,7 @@
 
 ### Now!
 - [x] Theme struct: colors, header height, padding, text color in one place
-- [ ] Panels/elements read their look from the theme
+- [x] Panels/elements read their look from the theme
 - [ ] Panel names + PanelManager::isOpen / close / toggle
 - [ ] Close button in panel headers
 - [ ] app/views: first preset views (toolkit, start page)

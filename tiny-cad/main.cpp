@@ -13,17 +13,17 @@ extern "C" {   // ask to use dedicated GPU
     __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 }
 
+// init glfw + start root window + check deps + start app
 int main()
 {
-    // init + root window
     Platform platform; if (!platform.isValid()) return 1;
-    Window window; if (!window.isValid()) return 1;
+    Window rootWindow; if (!rootWindow.isValid()) return 1;
 
     #ifdef _DEBUG
         VerifyDeps();
     #endif
 
-    App app(window);
+    App app(rootWindow);
     app.run();
 
     return 0;

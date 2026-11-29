@@ -7,7 +7,6 @@
 #include <array>
 #include <vector>
 
-
 class Window;
 class Input {
 
@@ -53,24 +52,27 @@ private:
 	static constexpr int KeyCount    = GLFW_KEY_LAST + 1;
 	static constexpr int ButtonCount = GLFW_MOUSE_BUTTON_LAST + 1;
 
-	GLFWwindow* m_window = nullptr;
+	GLFWwindow* m_window = nullptr;					  // window inwhich we are looking for events in..
 
-	std::array<bool, KeyCount>    m_keys{};
-	std::array<bool, KeyCount>    m_prevKeys{};
-	std::array<bool, KeyCount>    m_repeated{};
-	std::array<bool, ButtonCount> m_buttons{};
-	std::array<bool, ButtonCount> m_prevButtons{};
+	// stores sequences of all keys 
+	// tracked by glfw..
+	std::array<bool, KeyCount>    m_keys{};			  // storing which are pressed
+	std::array<bool, KeyCount>    m_prevKeys{};		  // storing which were previously pressed
+	std::array<bool, KeyCount>    m_repeated{};		  // storing which were repeated
+	std::array<bool, ButtonCount> m_buttons{};		  // storing which mousebuttons are being clicked
+	std::array<bool, ButtonCount> m_prevButtons{};	  // storing which mousebuttons that were previously clicked
 
-	glm::vec2 m_mousePos{ 0.0f };
-	glm::vec2 m_mouseDelta{ 0.0f };
-	glm::vec2 m_scroll{ 0.0f };
-	bool	  m_hasMousePos = false;
+	glm::vec2 m_mousePos{ 0.0f };					  // current mouse position
+	glm::vec2 m_mouseDelta{ 0.0f };					  // speed between change of position (direct relation to acceleration)
+	glm::vec2 m_scroll{ 0.0f };					      // current scroll value (acceleration)
+	bool	  m_hasMousePos = false;				  
 
-	std::vector<unsigned int> m_chars;
-	void clearHeld();
+	std::vector<unsigned int> m_chars;				  // current typed string of characters
+	void clearHeld();								  // resets input hashmaps (m_keys, m_buttons) into values of false 
 
 	static Input* from(GLFWwindow* window);
 
+	// callbacks towards above defined input variables, uses glfw callbacks, gathered at window poll
 	static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 	static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
 	static void cursorPosCallback(GLFWwindow* window, double x, double y);

@@ -4,6 +4,8 @@
 #include <GLFW/glfw3.h>
 #include <cstdio>
 
+// inits glfw and handels its termination 
+// along with opening glfw error callbacks
 class Platform {
 
 public:
@@ -21,10 +23,15 @@ public:
 		if (m_valid) glfwTerminate();
 	}
 
-	Platform(const Platform&) = delete;
-	Platform& operator=(const Platform&) = delete;
-	Platform(Platform&&) = delete;
-	Platform& operator=(Platform&&) = delete;
+	// Platform is non-copyable and non-moveable:
+	// - cant create a new object from an existing one (constructors
+	// - cant overwrite an existing object with another one (assignment
+	// applies both to copying and to moving (ownership transfer
+
+	Platform(const Platform&) = delete;             // copy constructor:  Platform b = a;            won't compile
+	Platform& operator=(const Platform&) = delete;  // copy assignment:   b = a;                     won't compile
+	Platform(Platform&&) = delete;                  // move constructor:  Platform b = std::move(a); won't compile
+	Platform& operator=(Platform&&) = delete;       // move assignment:   b = std::move(a);          won't compile
 
 	bool isValid() const { return m_valid; }
 

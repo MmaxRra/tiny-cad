@@ -18,29 +18,29 @@ public:
 	Panel(float x, float y, float w, float h, const std::string& title);
 	~Panel() = default;
 
-	void addElement(glm::vec2 pos, glm::vec2 size, const std::string& label, std::function<void()> onClick);
-	void clampTo(glm::vec2 screenSize);
+	void addElement(glm::vec2 pos, glm::vec2 size, const std::string& label, std::function<void()> onClick);	// append element into the list of elements held by panel
+	void clampTo(glm::vec2 screenSize);																			// ensures panels are not able to be dragged outside of window
 
-	glm::vec2 getPosition() const;
-	void setPosition(glm::vec2 pos);
+	glm::vec2 getPosition() const;																				// gets the panels current position on screen
+	void setPosition(glm::vec2 pos);																			// sets panels position on screen
 	
-	bool contains(glm::vec2 p) const;
-	bool headerContains(glm::vec2 p, const Theme& theme) const;
+	bool contains(glm::vec2 p) const;																			// is point p (mouse) within panel contents area (input events)
+	bool headerContains(glm::vec2 p, const Theme& theme) const;													// is point p (mouse) within headers area (drag)
+		
+	int update(const UIInput& input, bool mouseOver, const Theme& theme);										// checks for input events triggered in panel
+	void draw(Batch2d& batch, const Font& font, const Theme& theme) const;										// draw panels content into batch (2d-overlay) shared buffer
 
-	int update(const UIInput& input, bool mouseOver, const Theme& theme);
-	void draw(Batch2d& batch, const Font& font, const Theme& theme) const;
-
-	void setIcon(int element, const Icon& icon);
-	const std::function<void()>& getOnClick(int element) const { return m_elements[element].onClick; }
+	void setIcon(int element, const Icon& icon);																// binds an image to an element
+	const std::function<void()>& getOnClick(int element) const { return m_elements[element].onClick; }			// triggered at clicked element, returns its callback function
 
 private:
 
-	std::string m_title;
+	std::string m_title;				// panel title
 
-	glm::vec2 m_pos;
-	glm::vec2 m_size;
+	glm::vec2 m_pos;					// panels position (screen pos 0, 0 being top left)
+	glm::vec2 m_size;					// size of panel
 
 	std::vector<Element> m_elements;
-	int m_hoveredElement = -1;
-	int m_pressedElement = -1;
+	int m_hoveredElement = -1;			// index of element hovered within panel
+	int m_pressedElement = -1;			// index of element pressed within panel
 };

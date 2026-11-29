@@ -19,7 +19,7 @@ Input::Input(Window& window) : m_window(window.handle()) {
 	glfwSetCharCallback(m_window, charCallback);
 	glfwSetWindowFocusCallback(m_window, focusCallback);
 
-	// start values of cursor
+	// start values of cursor/mouse
 	double x = 0.0, y = 0.0;
 	glfwGetCursorPos(m_window, &x, &y);
 	m_mousePos    = { (float)x, (float)y };

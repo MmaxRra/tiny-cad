@@ -33,11 +33,11 @@ public:
 
 private:
 
-	double m_last = glfwGetTime();
-	double m_fpsTimer = m_last;
-	float  m_dt = 0.0f;
-	float  m_frameMs = 0.0f;
-	int    m_frames = 0;
-	int    m_fps = 0;
-	bool   m_secondTicked = false;
+	double m_last = glfwGetTime();			// last tick time
+	double m_fpsTimer = m_last;				// current tick
+	float  m_dt = 0.0f;						// resulting dt
+	float  m_frameMs = 0.0f;				// current frames/ms
+	int    m_frames = 0;					// current amount of frames between 1s period
+	int    m_fps = 0;						// resulting value frames per second
+	bool   m_secondTicked = false;			// has one second surpassed?
 };
