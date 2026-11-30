@@ -2,18 +2,50 @@
 #include "panelManager.h"
 #include <algorithm>
 
-void PanelManager::setPanel(PanelType type, Panel panel) {
+void PanelManager::setPanel(PanelType type, Panel panel, bool open) {
 
-	m_panels[(size_t)type].panel = std::move(panel);
+	m_panels[(size_t)type] = std::move(panel);
+	if (open) m_drawOrder.push_back(type);
+}
+
+void PanelManager::openPanel(PanelType type) {
+
+	m_drawOrder.erase(std::remove(m_drawOrder.begin(), m_drawOrder.end(), type), m_drawOrder.end());
 	m_drawOrder.push_back(type);
+}
+
+void PanelManager::closePanel(PanelType type)	{
+
+	m_drawOrder.erase(std::remove(m_drawOrder.begin(), m_drawOrder.end(), type), m_drawOrder.end());
+	if (m_isDragging && m_interactiveType == type) m_isDragging = false;
+}
+
+void PanelManager::toggleOpen(PanelType type) {
+
+	if (isOpen(type)) closePanel(type);
+	else              openPanel(type);
+}
+
+int PanelManager::drawOrderIndex(PanelType type) const {
+
+	auto it = std::find(m_drawOrder.begin(), m_drawOrder.end(), type);
+	if (it == m_drawOrder.end()) return -1;
+	return (int)(it - m_drawOrder.begin());
 }
 
 bool PanelManager::update(const UIInput& input) {
 
 	int hovered = -1;
 	for (int i = (int)m_drawOrder.size() - 1; i >= 0; --i) {
+
+		PanelType t = m_drawOrder[i];
+		if (panel(t).wantsClose()) {
+
+			panel(t).clearWantsClose();
+			closePanel(t);
+		}
 		
-		if (panel(m_drawOrder[i]).contains(input.mouse)) {
+		if (panel(t).contains(input.mouse)) {
 			
 			hovered = i;
 			break;
@@ -28,7 +60,7 @@ bool PanelManager::update(const UIInput& input) {
 		m_interactiveType = m_drawOrder[hovered];
 		
 		Panel& p = panel(m_interactiveType);
-		if (p.headerContains(input.mouse, m_theme)) {
+		if (p.isDraggable && !p.headerButtonHovered() && p.headerContains(input.mouse, m_theme)) {
 
 			m_isDragging = true;
 			m_dragOffset = p.getPosition() - input.mouse;
@@ -67,4 +99,11 @@ bool PanelManager::update(const UIInput& input) {
 	return hovered != -1 || m_isDragging;
 }
 
-void PanelManager::draw(Batch2d& batch, const Font& font) const { for (PanelType t : m_drawOrder) panel(t).draw(batch, font, m_theme); }
+void PanelManager::draw(Batch2d& batch, const Font& font) const { 
+	
+	for (PanelType t : m_drawOrder) {
+
+		if (drawOrderIndex(t) == -1) continue;
+		panel(t).draw(batch, font, m_theme);
+	}
+}

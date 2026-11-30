@@ -19,6 +19,10 @@ public:
 	Panel(float x, float y, float w, float h, const std::string& title);
 	~Panel() = default;
 
+	bool hasHeader = true;      // title strip (also the drag handle)
+	bool isClosable = true;		// close button in the header (needs hasHeader)
+	bool isDraggable = true;    // can be moved by dragging the header
+
 	void addElement(glm::vec2 pos, glm::vec2 size, const std::string& label, std::function<void()> onClick);	// append element into the list of elements held by panel
 	void clampTo(glm::vec2 screenSize);																			// ensures panels are not able to be dragged outside of window
 
@@ -27,7 +31,11 @@ public:
 	
 	bool contains(glm::vec2 p) const;																			// is point p (mouse) within panel contents area (input events)
 	bool headerContains(glm::vec2 p, const Theme& theme) const;													// is point p (mouse) within headers area (drag)
-		
+	bool headerButtonHovered() const { return m_hoveredHeader != -1; }											// don't start a drag on a header button
+
+	bool wantsClose() const { return m_wantsClose; }															// close button was clicked
+	void clearWantsClose() { m_wantsClose = false; }
+
 	int update(const UIInput& input, bool mouseOver, const Theme& theme);										// checks for input events triggered in panel
 	void draw(Batch2d& batch, const Font& font, const Theme& theme) const;										// draw panels content into batch (2d-overlay) shared buffer
 
@@ -44,4 +52,14 @@ private:
 	std::vector<Element> m_elements;
 	int m_hoveredElement = -1;			// index of element hovered within panel
 	int m_pressedElement = -1;			// index of element pressed within panel
+
+	std::vector<Element> m_headerButtons;
+	int  m_hoveredHeader = -1;
+	int  m_pressedHeader = -1;
+	bool m_wantsClose = false;
+
+	void layoutHeader(const Theme& theme);
+
+	static int updateElements(const std::vector<Element>& list, int& hovered, int& pressed, glm::vec2 localMouse, const UIInput& input, bool allowHover);
+	void drawElement(const Element& e, bool hovered, bool pressed, Batch2d& batch, const Font& font, const Theme& theme) const;
 };

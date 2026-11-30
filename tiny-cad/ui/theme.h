@@ -2,17 +2,20 @@
 
 #include <glm/glm.hpp>
 
+// Everything about how the UI looks, in one place.
+// Colors are named by ROLE (what they're for), not by appearance,
+// so a different preset only changes values, never code.
 struct Theme {
 
 	// --- panels ---------------------------------------------------------
-	glm::vec4 panelBg;				// panel body
-	glm::vec4 panelHeader;			// header strip
-	glm::vec4 panelBorder;			// thin outline / separators (for later)
+	glm::vec4 panelBg;          // panel body
+	glm::vec4 panelHeader;      // header strip
+	glm::vec4 panelBorder;      // thin outline / separators (for later)
 
 	// --- text -----------------------------------------------------------
-	glm::vec4 text;					// normal text, titles, labels
-	glm::vec4 textDim;				// hints, secondary info
-	glm::vec4 textDisabled;			// disabled elements (for later)
+	glm::vec4 text;             // normal text, titles, labels
+	glm::vec4 textDim;          // hints, secondary info
+	glm::vec4 textDisabled;     // disabled elements (for later)
 
 	// --- buttons --------------------------------------------------------
 	glm::vec4 button;
@@ -25,24 +28,28 @@ struct Theme {
 	glm::vec4 iconPressed;
 
 	// --- accents --------------------------------------------------------
-	glm::vec4 accent;				// selected item, active tool, focused field
-	glm::vec4 danger;				// close button hover, errors, failed features
+	glm::vec4 accent;             // selected item, active tool, focused field
+	glm::vec4 danger;             // close button hover, errors, failed features
 
 	// --- sizes (pixels, at 100% scale) ----------------------------------
-	float headerHeight = 22.0f;		// panel header strip
-	float padding = 8.0f;			// space inside panels / buttons
-	float spacing = 6.0f;			// space between elements
-	float buttonHeight = 26.0f;		// standard button height
-	float iconSize = 16.0f;			// icons inside buttons
-	float iconLabelGap = 6.0f;		// space between an icon and its label
-	float fontSize = 15.0f;			// matches the baked font size
+	float headerHeight = 22.0f;   // panel header strip
+	float padding      = 8.0f;    // space inside panels / buttons
+	float spacing      = 6.0f;	  // space between elements
+	float buttonHeight = 26.0f;   // standard button height
+	float iconSize     = 16.0f;	  // icons inside buttons
+	float iconLabelGap = 6.0f;    // space between an icon and its label
+	float fontSize     = 15.0f;	  // matches the baked font size
+
+	// --- icons (GL texture ids, set by App) ------------------------------
+	unsigned int closeIcon = 0;   // 0 = draw an "x" with the font instead
 };
 
+// Dark preset: matches the 3D background (0.15, 0.16, 0.18) and the grid.
 inline Theme ThemeDark() {
 
 	Theme t;
 
-	t.panelBg       = { 0.18f, 0.19f, 0.22f, 0.96f };
+	t.panelBg		= { 0.18f, 0.19f, 0.22f, 0.96f };
 	t.panelHeader   = { 0.22f, 0.23f, 0.27f, 1.00f };
 	t.panelBorder   = { 0.28f, 0.29f, 0.34f, 1.00f };
 
@@ -55,7 +62,7 @@ inline Theme ThemeDark() {
 	t.buttonPressed = { 0.21f, 0.22f, 0.26f, 1.00f };
 
 	t.icon		    = { 0.80f, 0.81f, 0.85f, 1.00f };
-	t.iconHover	    = { 1.00f, 1.00f, 1.00f, 1.00f };
+	t.iconHover     = { 1.00f, 1.00f, 1.00f, 1.00f };
 	t.iconPressed   = { 0.65f, 0.66f, 0.70f, 1.00f };
 
 	t.accent = { 0.36f, 0.56f, 0.96f, 1.00f };   // muted blue, sits well next to the axis colors
@@ -64,9 +71,9 @@ inline Theme ThemeDark() {
 	return t;
 }
 
+// Light preset: placeholder for now, filled in later.
 inline Theme ThemeLight() {
 
-	// TODO: light values
-	Theme t = ThemeDark();   
+	Theme t = ThemeDark(); // TODO: light values
 	return t;
 }

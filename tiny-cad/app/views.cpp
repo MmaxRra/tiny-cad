@@ -23,7 +23,7 @@ namespace views {
 	}
 	
 	void buildAll(PanelManager& panels) {
-	
-		panels.setPanel(PanelType::TestPanel, buildTestPanel());
+		
+		panels.setPanel(PanelType::TestPanel, buildTestPanel(), true);
 	}
 }
