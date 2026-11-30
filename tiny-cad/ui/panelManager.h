@@ -28,7 +28,7 @@ public:
 
 	void openPanel(PanelType type);
 	void closePanel(PanelType type);
-	void toggleOpen(PanelType type);
+	void togglePanel(PanelType type);
 
 	bool isOpen(PanelType type) const { return drawOrderIndex(type) != -1; }
 

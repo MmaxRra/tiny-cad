@@ -20,7 +20,7 @@ void PanelManager::closePanel(PanelType type)	{
 	if (m_isDragging && m_interactiveType == type) m_isDragging = false;
 }
 
-void PanelManager::toggleOpen(PanelType type) {
+void PanelManager::togglePanel(PanelType type) {
 
 	if (isOpen(type)) closePanel(type);
 	else              openPanel(type);
@@ -54,7 +54,7 @@ bool PanelManager::update(const UIInput& input) {
 
 	if (input.pressed && hovered != -1) {
 		
-		std::rotate(m_panels.begin() + hovered, m_panels.begin() + hovered + 1, m_panels.end());
+		std::rotate(m_drawOrder.begin() + hovered, m_drawOrder.begin() + hovered + 1, m_drawOrder.end());
 		
 		hovered = (int)m_drawOrder.size() - 1;
 		m_interactiveType = m_drawOrder[hovered];
@@ -77,7 +77,12 @@ bool PanelManager::update(const UIInput& input) {
 		m_isDragging = false;
 	}
 
-	for (PanelType t : m_drawOrder) panel(t).clampTo(input.screenSize);
+	for (PanelType t : m_drawOrder) {
+
+		if (panel(t).sizeRule) panel(t).setSize(panel(t).sizeRule(input.screenSize));
+		panel(t).applyAnchor(input.screenSize);
+		panel(t).clampTo(input.screenSize);
+	}
 
 	bool      clicked = false;
 	PanelType clickedType{};

@@ -26,6 +26,19 @@ void Panel::clampTo(glm::vec2 screenSize) {
 glm::vec2 Panel::getPosition() const { return m_pos; }
 void Panel::setPosition(glm::vec2 pos) { m_pos = pos; }
 
+void Panel::applyAnchor(glm::vec2 screenSize) {
+	
+	switch (anchor) {
+		
+		case Anchor::None: break;   
+		case Anchor::BottomCenter:
+		
+			m_pos.x = (screenSize.x - m_size.x) * 0.5f + anchorOffset.x;
+			m_pos.y = screenSize.y - m_size.y - anchorOffset.y;
+			break;
+	}
+}
+
 bool Panel::contains(glm::vec2 p) const {
 
 	return p.x >= m_pos.x && p.x < m_pos.x + m_size.x
@@ -147,6 +160,9 @@ void Panel::draw(Batch2d& batch, const Font& font, const Theme& theme) const {
 
 	// background
 	batch.rect(m_pos.x, m_pos.y, m_size.x, m_size.y, theme.panelBg);
+
+	batch.rect(m_pos.x - 1, m_pos.y - 1, m_size.x + 2, m_size.y + 2, theme.panelBorder);   // outline
+	batch.rect(m_pos.x, m_pos.y, m_size.x, m_size.y, theme.panelBg);					   // body on top
 
 	// header: strip, title, header buttons
 	if (hasHeader) {

@@ -5,8 +5,8 @@
 - [x] Theme struct: colors, header height, padding, text color in one place
 - [x] Panels/elements read their look from the theme
 - [x] Panel types + PanelManager::isOpen / close / toggle
-- [ ] Close button in panel headers
-- [ ] app/views: first preset views (Bottom toolbar, start page)
+- [x] Close button in panel headers
+- [x] app/views: first preset views (Bottom toolbar)
 
 ### Done!
 - [x] Implement shader loader

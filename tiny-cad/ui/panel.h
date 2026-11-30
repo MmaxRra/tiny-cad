@@ -19,9 +19,20 @@ public:
 	Panel(float x, float y, float w, float h, const std::string& title);
 	~Panel() = default;
 
-	bool hasHeader = true;      // title strip (also the drag handle)
-	bool isClosable = true;		// close button in the header (needs hasHeader)
-	bool isDraggable = true;    // can be moved by dragging the header
+	enum class Anchor {
+		None,
+		BottomCenter
+	};
+
+	Anchor    anchor = Anchor::None;		 // None = free-floating (positioned by dragging)
+	glm::vec2 anchorOffset{ 0.0f };			 // distance from the anchored edge, in pixels
+	
+	void applyAnchor(glm::vec2 screenSize);  // moves the panel to its anchored spot
+	std::function<glm::vec2(glm::vec2 screen)> sizeRule;
+
+	bool hasHeader = true;					 // title strip (also the drag handle)
+	bool isClosable = true;					 // close button in the header (needs hasHeader)
+	bool isDraggable = true;				 // can be moved by dragging the header
 
 	void addElement(glm::vec2 pos, glm::vec2 size, const std::string& label, std::function<void()> onClick);	// append element into the list of elements held by panel
 	void clampTo(glm::vec2 screenSize);																			// ensures panels are not able to be dragged outside of window
@@ -32,6 +43,9 @@ public:
 	bool contains(glm::vec2 p) const;																			// is point p (mouse) within panel contents area (input events)
 	bool headerContains(glm::vec2 p, const Theme& theme) const;													// is point p (mouse) within headers area (drag)
 	bool headerButtonHovered() const { return m_hoveredHeader != -1; }											// don't start a drag on a header button
+
+	void      setSize(glm::vec2 size) { m_size = size; }
+	glm::vec2 getSize() const		  { return m_size; }
 
 	bool wantsClose() const { return m_wantsClose; }															// close button was clicked
 	void clearWantsClose() { m_wantsClose = false; }
@@ -44,18 +58,18 @@ public:
 
 private:
 
-	std::string m_title;				// panel title
+	std::string m_title;					// panel title
 
-	glm::vec2 m_pos{ 0.0f };			// panels position (screen pos 0, 0 being top left)
-	glm::vec2 m_size{ 0.0f };			// size of panel
+	glm::vec2 m_pos{ 0.0f };				// panels position (screen pos 0, 0 being top left)
+	glm::vec2 m_size{ 0.0f };				// size of panel
 
 	std::vector<Element> m_elements;
-	int m_hoveredElement = -1;			// index of element hovered within panel
-	int m_pressedElement = -1;			// index of element pressed within panel
+	int m_hoveredElement = -1;				// index of content element hovered within panel
+	int m_pressedElement = -1;				// index of content element pressed within panel
 
 	std::vector<Element> m_headerButtons;
-	int  m_hoveredHeader = -1;
-	int  m_pressedHeader = -1;
+	int  m_hoveredHeader = -1;				// index of header element hovered within panel
+	int  m_pressedHeader = -1;				// index of header element pressed within panel
 	bool m_wantsClose = false;
 
 	void layoutHeader(const Theme& theme);

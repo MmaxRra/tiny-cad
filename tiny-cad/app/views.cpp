@@ -22,8 +22,24 @@ namespace views {
 		return p;
 	}
 	
+	Panel buildToolBarPanel(PanelManager& panels) {
+
+		Panel p(0.0f, 0.0f, 0.0f, 62.0f, "ToolBar");
+
+		p.hasHeader    = false;
+		p.isDraggable  = false;
+		p.anchor	   = Panel::Anchor::BottomCenter;
+		p.anchorOffset = { 0.0f, 8.0f };
+		p.sizeRule     = [](glm::vec2 screen) { return glm::vec2(glm::min(screen.x - 50.0f, 850.0f), 62.0f); };
+
+		p.addElement({ 8.0f, 8.0f }, { 120.0f, 28.0f }, "Test panel", [&panels]() { panels.togglePanel(PanelType::TestPanel); });
+
+		return p;
+	}
+
 	void buildAll(PanelManager& panels) {
-		
-		panels.setPanel(PanelType::TestPanel, buildTestPanel(), true);
+
+		panels.setPanel(PanelType::ToolBar, buildToolBarPanel(panels), true);
+		panels.setPanel(PanelType::TestPanel, buildTestPanel(), false);
 	}
 }
